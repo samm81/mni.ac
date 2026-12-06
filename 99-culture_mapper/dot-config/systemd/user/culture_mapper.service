@@ -1,0 +1,16 @@
+[Unit]
+Description=culture_mapper
+Requires=compose-app@postgres.service
+After=compose-app@postgres.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+WorkingDirectory=%h/opt/apps/culture_mapper
+EnvironmentFile=%h/opt/apps/culture_mapper/.env
+ExecStart=%h/opt/apps/culture_mapper/rel/culture_mapper/bin/culture_mapper start
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

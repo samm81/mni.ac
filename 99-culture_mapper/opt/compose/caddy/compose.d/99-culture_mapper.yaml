@@ -1,0 +1,4 @@
+services:
+  caddy:
+    volumes:
+      - ./conf/sites-enabled/culture_mapper.caddy:/etc/caddy/sites-enabled/culture_mapper.caddy:ro
