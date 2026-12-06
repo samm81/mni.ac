@@ -8,7 +8,7 @@ Wants=network-online.target
 Type=exec
 WorkingDirectory=%h/opt/apps/culture_mapper
 EnvironmentFile=%h/opt/apps/culture_mapper/.env
-ExecStart=%h/opt/apps/culture_mapper/rel/culture_mapper/bin/culture_mapper start
+ExecStart=%h/opt/apps/culture_mapper/bin/culture_mapper start
 Restart=on-failure
 RestartSec=5
 
