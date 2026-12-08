@@ -65,8 +65,18 @@ see [`99-sing-box/README.md`](99-sing-box/README.md) for client setup.
 ### `syncthing`
 
 1. [install and configure `syncthing`](https://docs.syncthing.net/intro/getting-started.html#getting-started)
+1. optionally, set up syncthing freshness monitors as described below
 1. `stow --dotfiles --no-folding 70-syncthing`
 1. `systemctl --user restart compose-app@caddy.service`
+
+to monitor selected folders in `~/syncthing`:
+
+1. create a push monitor in uptime kuma for each folder, with a 1800-second heartbeat interval and 0 retries; enable its notification method
+1. before stowing `70-syncthing`, run `(umask 077; cp -n 70-syncthing/dot-config/syncthing-freshness-monitor/{monitors.example.tsv,monitors.tsv})`
+1. edit `70-syncthing/dot-config/syncthing-freshness-monitor/monitors.tsv`: add a tab-separated row with the folder relative to `~/syncthing` (for example, `phone-exports/antenna-pod`), maximum age in hours, and token from the monitor's push URL; only listed folders are checked
+1. after stowing, run `systemctl --user daemon-reload && systemctl --user enable --now syncthing-freshness-monitor.timer && systemctl --user start syncthing-freshness-monitor.service`
+
+the timer checks every 10 minutes. a folder is healthy when it contains a regular file, including in nested folders, with a modification time within its limit. syncthing preserves modification times, so old files received later do not count as fresh. temporary files, conflict copies, and syncthing's version and marker directories are ignored. the 1800-second heartbeat lets kuma detect when the timer or script stops reporting, allowing about three checks before an alert.
 
 ### `postgres`
 

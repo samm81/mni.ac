@@ -1,0 +1,3 @@
+# tab-separated
+# folder (relative to ~/syncthing/)	max age in hours	uptime kuma push token
+#phone-exports/antenna-pod	36	replace-with-push-token

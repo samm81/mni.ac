@@ -1,0 +1,8 @@
+[Unit]
+Description=Check synced file freshness and report to uptime kuma
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/opt/scripts/syncthing-freshness-monitor.bash %h/syncthing %h/.config/syncthing-freshness-monitor/monitors.tsv

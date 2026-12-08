@@ -94,5 +94,9 @@ validate/compose:
 validate/caddy:
 	$(check_script) validate/caddy
 
+.PHONY: test
+test:
+	tests/syncthing-freshness-monitor.bash
+
 .PHONY: check
-check: format/check lint validate
+check: format/check lint validate test

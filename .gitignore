@@ -5,6 +5,8 @@
 /10-backup/dot-config/restic/env
 /10-backup/dot-config/restic/password
 
+/70-syncthing/dot-config/syncthing-freshness-monitor/monitors.tsv
+
 /postgres/opt/compose/postgres/apps.env
 
 /30-cockpit-system/etc/cockpit/cockpit.conf
